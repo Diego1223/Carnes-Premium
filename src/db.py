@@ -22,16 +22,31 @@ class Tabla:
             nombre VARCHAR(100) NOT NULL,
             contrasena VARCHAR(100) NOT NULL 
             )
-            """ 
-            self.tabla_productos = """
-            CREATE TABLE IF NOT EXISTS productos (
-                id_producto INT PRIMARY KEY,
-                nombre_producto VARCHAR(100) NOT NULL, 
-                stock DECIMAL(10, 2) NOT NULL,
-                precio_kg DECIMAL(10,2) NOT NULL
-            )
+            """
+
+            #Tambien se creo mediante terminal esta tabla:
+            #CREATE TABLE IF NOT EXISTS productos (
+            #id_producto INT  PRIMARY KEY,
+            #nombre_producto VARCHAR(100) NOT NULL,
+            #stock FLOAT NOT NULL,
+            #precio_kg FLOAT NOT NULL
+            #);
+            self.query_ventas = """
+            CREATE TABLE IF NOT EXISTS ventas (
+            id_venta INT AUTO_INCREMENT PRIMARY KEY,
+            id_usuario INT NOT NULL,
+            id_producto INT NOT NULL,
+            cantidad_kg FLOAT NOT NULL,
+            total FLOAT NOT NULL,
+            fecha DATETIME DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (id_usuario) REFERENCES usuarios(id),
+            FOREIGN KEY (id_producto) REFERENCES productos(id_producto)
+            );
             """
             self.cursor.execute(self.query_tabla)
+            self.conexion.commit()
+
+            self.cursor.execute(self.query_ventas)
             self.conexion.commit()
         except Error as e:
             print(f"Error {e}")
